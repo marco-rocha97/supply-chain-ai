@@ -1,0 +1,35 @@
+# Private strategy notes — positioning, ICP, lead mechanics
+STRATEGY.private.md
+
+# Local reference clone (has its own .git; would become a broken submodule)
+awesome-supply-chain/
+
+# Tooling caches
+graphify-out/
+.tokensave/
+
+# Machine-local config (contains local endpoint overrides)
+.claude/settings.local.json
+.claude/.headroom_wrap_marker.json
+
+# Data is never committed — see each project's data/README.md
+data/
+*.csv
+*.parquet
+*.xlsx
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.python-version
+
+# Notebook outputs are kept, but strip credentials before committing
+.env
+.env.*
+
+# OS
+.DS_Store
