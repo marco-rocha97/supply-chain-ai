@@ -44,9 +44,10 @@ project is what breaks cadence on a part-time budget.
 | Olist Brazilian E-Commerce | Kaggle `brazilian-ecommerce` | Orders, freight, geolocation, promised vs. actual delivery date, sellers → logistics & transportation |
 | M5 / Walmart | Kaggle | SKU × store hierarchy, calendar, price, promotion → CPG & demand |
 
-> Dataset characteristics below are recalled from memory and **must be verified
-> in Phase 0** — scope, columns, and license — before the backlog is final. If
-> Olist lacks the expected fields, projects P3/P4/P7/P8 change.
+> **Verified 29 Jul 2026.** Both datasets downloaded and their schemas read
+> against the assumptions above; the fields each project depends on are present,
+> so the backlog stands as scoped. Details and licence terms in
+> [`../data/README.md`](../data/README.md).
 
 **3. Projects are chained, not independent.** Each consumes the previous one's
 output: forecast → inventory → replenishment → load → route. Effort per project
@@ -55,30 +56,118 @@ therefore *falls* over time, and the capstone is mostly assembly.
 **4. Skills as tutor, not as reading.** The backlog below names **26 of the 132**
 skills, all verified to exist as directories in `awesome-supply-chain/skills/`.
 
-Install them **per module, not all at once** — the 4–5 skills the current project
-needs, into `~/.claude/skills/`. Loading 26 at once is context bloat, and it
-contradicts the just-in-time principle the curriculum runs on.
+**Install rule — this is the single source of truth, and no other section may
+restate it with a different number.** Install into `~/.claude/skills/` only the
+skills named by the project *currently in progress*, and uninstall them when the
+project closes. That is 1–4 skills at any given time. Never install a module in
+advance; never install all 26. Loading skills you are not actively using is
+context bloat and contradicts the just-in-time principle the curriculum runs on.
+
+One standing exception: `sales-operations-planning` stays installed from Phase 0
+through the capstone, because it frames every project rather than serving one.
 
 ---
 
 ## Phase 0 — Foundation (28 Jul – 10 Aug 2026)
 
 1. Create this repository with the project template below.
-2. Build the graphify knowledge graph **over `awesome-supply-chain/`, not over
-   this repo.** A graph was built on 28 Jul 2026 rooted at the repo root; because
-   `awesome-supply-chain/` is gitignored, it indexed only 19 files of our own
-   docs and tooling — 92 nodes, none of them supply chain content. Its own report
-   says the corpus fits in one context window and does not need a graph.
+2. ~~Build the graphify knowledge graph over `awesome-supply-chain/`.~~
+   **Dropped on 29 Jul 2026 — see "Decisions taken" below.**
+3. Install the skills P1 needs, and only those: `demand-forecasting`,
+   `ml-supply-chain`, plus the standing `sales-operations-planning`. See design
+   decision 4 for the rule.
+4. Download and validate both datasets; confirm licensing. **This is the item
+   that can invalidate the backlog** — the dataset characteristics in design
+   decision 2 are recalled from memory, and P3/P4/P7/P8 depend on Olist having
+   the expected fields. Do it first.
+   *Closed 29 Jul 2026:* fields verified for both datasets, both licences read and
+   recorded under "Decisions taken". The backlog stands as scoped.
 
-   The graph that is worth building is over the skills corpus: **434k words**
-   across 132 files, versus the 16k words actually indexed. Run it with
-   `awesome-supply-chain/` as root and a separate output directory.
+## Decisions taken
 
-   Budget it: the 16k-word build cost ~92k input tokens. The skills corpus is
-   roughly 26× larger. Note also that only `graphify update` is AST-only and
-   free — a full build calls the API.
-3. Install the ~12 backlog skills into `~/.claude/skills/`.
-4. Download and validate both datasets; confirm licensing.
+Recorded in the format the learning loop demands: the choice, the reason, and
+what would reverse it.
+
+**29 Jul 2026 — Keep Olist under CC BY-NC-SA 4.0, and comply openly.**
+*Choice:* Olist stays the backbone for P3/P4/P7/P8. Compliance is handled by five
+standing rules, not by a permission request:
+1. The data is never redistributed — `data/` is gitignored, `data/README.md`
+   documents the download. This removes most of the share-alike surface.
+2. Olist is attributed in every README and every post that uses the data.
+3. `src/` is MIT; `results/` (figures, `metrics.json`) is CC BY-NC-SA 4.0. Code
+   is an independent work, not adapted material; derived figures are.
+4. The Olist-based projects stay free and ungated — no paywall, no email capture,
+   no form. A gate is what would move the use from arguable to commercial.
+5. The web app's sample-data path (Module 2) ships **synthetic** data with the
+   same structure, never Olist rows. Serving Olist from our own domain would be
+   redistribution, on the most commercial-looking surface in the program.
+*Reason:* no other public dataset carries order + promised vs. actual delivery
+date + freight + seller + Brazilian geolocation in one base. Dropping it costs
+half the roadmap and the exact angle that matches the author's own experience.
+The residual exposure is reputational rather than legal — a repository whose
+whole claim is "I state the limitations first" cannot be quietly non-compliant —
+and stating the licence openly neutralises it.
+*Rejected:* (a) swapping to a permissively licensed dataset — UCI Online Retail
+II is CC BY 4.0 but has no geo, freight, seller or promise date, so P3/P4/P7/P8
+would cease to exist as scoped; (b) asking Olist for written permission — cheap
+to send, but it makes the plan wait on an answer that most likely never comes.
+*What would reverse it:* lead mechanics turning out to require a gate on the
+Olist projects, or Olist objecting. Either one moves P3/P4 to synthetic data
+built to the same schema, keeping the method and losing the real-world numbers.
+
+---
+
+**29 Jul 2026 — Keep M5, under Competition Use / Academic / Non-Commercial Use.**
+*Choice:* M5 stays the backbone for P1/P2/P5/P6. The rules were read in full on
+29 Jul 2026 and permit the use this repository makes: §7.A allows the data
+*"for non-commercial purposes only, including ... for academic research and
+education."* The five standing rules adopted for Olist carry over unchanged, plus
+one that is specific to M5 and stricter than anything Olist imposes:
+**no raw M5 rows are ever committed** — not a processed extract, not a `df.head()`
+output stored in a notebook. §7.B bans making the data available to any party that
+has not accepted the rules, and anyone cloning this repository is such a party.
+Aggregates, metrics and figures are outputs rather than the data, and stay.
+*Reason:* the terms are more permissive than the Olist licence in the one place
+that matters — education is named explicitly instead of being argued from the CC
+NC test — and stricter in another: §7.B allows no redistribution at all, where
+CC BY-NC-SA allows it under the same licence. Both point the same way for us,
+because the data was never going to be committed.
+*Rejected:* (a) stripping every notebook output to be safe — that costs the
+charts, which are half the showcase value, to solve a problem that only the row
+previews create; (b) treating M5 as unusable on the strength of "competition
+data" alone, which would have cost four projects to an assumption. For a few
+hours on 29 Jul this entry read "treat M5 as restricted until the rules are
+read", because the rules page renders client-side and no scripted fetch reaches
+it; nothing was published under that provisional posture, and it is superseded
+by the verified text summarised in [`../data/README.md`](../data/README.md).
+*Open ambiguity, recorded rather than resolved:* §8.B says code developed on the
+Competition Data, if shared publicly, is *"required to share it on Kaggle.com"*
+and is deemed licensed under an OSI-approved licence permitting commercial use.
+Read literally that reaches a GitHub repository. Read in context it does not:
+§8.A anchors the section to the Competition Period, the competition closed
+30 Jun 2020, and the clause exists to stop a competitor sharing with some rivals
+and not others. `src/` is MIT, which already satisfies the licence half of §8.B.
+*What would reverse it:* the sponsor or Kaggle objecting, or the M5 projects
+acquiring a paywall or an email gate — either moves P1/P2/P5/P6 to synthetic data
+on the same schema, keeping the method and losing the real numbers.
+
+---
+
+**29 Jul 2026 — No knowledge graph over `awesome-supply-chain/`.**
+*Choice:* Phase 0 ships without graphify. The corpus stays what it already is —
+132 `SKILL.md` files read just-in-time, per design decision 4.
+*Reason:* a graph is not on the critical path to P1, and a full build over 434k
+words calls the API and is not free. The only graph built so far (28 Jul, rooted
+at the repo root) indexed 19 files of our own tooling — 92 nodes, no supply chain
+content — and its own report said the corpus fits in one context window.
+*Rejected:* extracting only the 26 backlog skills. Cheaper, but still pays for a
+retrieval layer over a corpus that is being read module by module anyway.
+*What would reverse it:* reaching the capstone with cross-module retrieval that
+actually hurts — needing to find which skills touch a concept across four
+different modules. If that happens, build it then, rooted at
+`awesome-supply-chain/`, over the 26 named skills only.
+
+---
 
 ## Project template
 

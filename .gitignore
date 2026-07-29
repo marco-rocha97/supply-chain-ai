@@ -12,8 +12,11 @@ graphify-out/
 .claude/settings.local.json
 .claude/.headroom_wrap_marker.json
 
-# Data is never committed — see each project's data/README.md
-data/
+# Data is never committed — but the data/README.md that says how to obtain it is
+# mandatory and must be tracked. `data/` alone would ignore the README too, and a
+# negation cannot rescue it because git does not descend into an excluded directory.
+**/data/**
+!**/data/README.md
 *.csv
 *.parquet
 *.xlsx

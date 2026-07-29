@@ -103,28 +103,23 @@ than assuming them, and follow the ordered path in `CURRICULUM.md` Module 2.
 
 ## graphify
 
-**There is currently no graph.** The previous one was rooted at this repo and
-indexed only 19 files of tooling docs; it was deleted. Do not assume
-`graphify-out/graph.json` exists.
+**There is no graph, and building one is out of scope.** Decided 29 Jul 2026 and
+recorded under "Decisions taken" in `ROADMAP.md`, with the condition that would
+reverse it. Do not assume `graphify-out/graph.json` exists, and do not propose
+building it — if the reversal condition in that entry is met, the author raises
+it, not the assistant.
 
-The corpus worth graphing is `awesome-supply-chain/` — 132 `SKILL.md` files,
-434k words, gitignored, a nested clone kept as local reference. When rebuilding,
-root it there and merge to the repo root:
-
-```bash
-graphify extract ./awesome-supply-chain/
-graphify merge-graphs ./awesome-supply-chain/graphify-out/graph.json \
-  --out graphify-out/graph.json
-```
-
-Extracting only the 26 skills named in `ROADMAP.md` is much cheaper than all 132.
-A full build calls the API and is not free — only `graphify update` is AST-only.
-The PreToolUse hooks in `.claude/settings.json` self-disable while no graph exists.
+The PreToolUse hooks in `.claude/settings.json` self-disable while no graph
+exists, so they can stay as they are.
 
 ## Notes
 
+- **Skills install rule:** only the skills the *current* project names, 1–4 at a
+  time, plus the standing `sales-operations-planning`. The rule lives in
+  `ROADMAP.md` design decision 4 — never restate it with a different number.
 - `awesome-supply-chain/` is a nested git repo (upstream:
   `kishorkukreja/awesome-supply-chain`). It is gitignored to avoid a broken
   submodule pointer. Reference only — never fork it, never try to cover all 132
   skills.
-- The repo has no commits yet.
+- Public repository: `github.com/marco-rocha97/supply-chain-ai`. Everything
+  committed here is world-readable — check `.gitignore` before adding a path.

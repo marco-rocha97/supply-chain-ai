@@ -1,0 +1,21 @@
+[project]
+name = "asc"
+version = "0.0.0"
+description = "Supply chain x data/AI — chained projects on public data"
+requires-python = ">=3.12"
+
+# Just-in-time, like the curriculum. Only what Phase 0 needs to download data,
+# read a schema, and look at a series. Modelling libraries (statsforecast,
+# lightgbm) arrive with P1; OR-Tools with P7. Installing them now would mean
+# pinning versions months before the code that has to run against them exists.
+dependencies = [
+    "kaggle>=1.6",
+    "pandas>=2.2",
+    "pyarrow>=16",
+    "matplotlib>=3.9",
+    "jupyterlab>=4.2",
+]
+
+[tool.uv]
+# uv.lock is committed on purpose: "runs end to end in a clean environment" in
+# the definition of done is not checkable without an exact resolution.
